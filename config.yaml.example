@@ -1,0 +1,48 @@
+# Offboarding MCP Server Configuration
+#
+# Copy this to config.yaml and customize the non-secret values for your
+# environment. Secrets are NOT in this file — they're referenced via ${VAR}
+# and resolved from environment variables at load time.
+#
+# To run locally:
+#   1. cp config.yaml.example config.yaml
+#   2. cp .env.example .env  &&  edit .env with your secrets
+#   3. set -a; source .env; set +a
+#   4. ./offboarding-mcp
+#
+# To run with Bitwarden Secrets Manager (production-style):
+#   bws-render-env offboarding > .env
+#   set -a; source .env; set +a
+#   ./offboarding-mcp
+#
+# config.yaml is .gitignored. Don't put secrets here. The ${VAR} placeholders
+# below resolve at process startup via os.ExpandEnv.
+
+# ERP SQL Server (required)
+database:
+  server:   "${DB_SERVER}"        # e.g. erp.example.local
+  database: "ERP"
+  user:     "${DB_USER}"
+  password: "${DB_PASSWORD}"
+  port:     1433
+
+# Synology backup destination (mount path is non-secret)
+synology:
+  mount_path: "/Volumes/offboarding-archive"
+
+# Active Directory — Terminated OU (non-secret distinguished name)
+ad:
+  terminated_ou: "OU=Terminated,OU=Domain Users,DC=example,DC=local"
+
+# SSH credentials for Windows PC backups (used by sshpass for tool 2)
+ssh:
+  user:     "${SSH_USER}"         # e.g. administrator
+  password: "${SSH_PASSWORD}"
+
+# Microsoft Graph / Exchange Online (optional — overrides shared msgraph_config.json
+# when set; useful when this MCP server needs different scopes than other tools)
+graph:
+  tenant_id:     "${GRAPH_TENANT_ID}"
+  client_id:     "${GRAPH_CLIENT_ID}"
+  client_secret: "${GRAPH_CLIENT_SECRET}"
+  organization:  "${GRAPH_ORGANIZATION}"   # e.g. example.com

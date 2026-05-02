@@ -1,0 +1,37 @@
+# Build artifacts
+bin/
+tmp/
+coverage.out
+coverage.html
+*.test
+*.bin
+
+# Local secrets — NEVER commit
+config.yaml
+.env
+.env.local
+*.env.local
+
+# Shared workspace configs (contain credentials in production deployments)
+adlogin.json
+msgraph_config.json
+prontoforms_config.json
+atera_config.json
+*.json.local
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# AI coding assistant local state
+.claude/
+.cursor/
+.aider*
+.mcp.json
+
+# Go
+vendor/
